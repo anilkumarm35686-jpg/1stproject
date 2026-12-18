@@ -9,7 +9,7 @@ pool:
 
 variables:
   dockerRegistryServiceConnection: 'anil-docker-svc'
-  containerRegistry: 'yashuacr.azurecr.io'
+  containerRegistry: 'anilacr.azurecr.io'
   repository: 'anil-image'
   dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
   buildContext: '$(Build.SourcesDirectory)'
@@ -24,18 +24,7 @@ stages:
   jobs:
   - job: buildjob
     displayName: 'Docker Build and Push'
+                
 
-    steps:
-    - checkout: self
+   
 
-    - task: Docker@2
-      displayName: 'Build and Push Docker Image'
-      inputs:
-        containerRegistry: '$(dockerRegistryServiceConnection)'
-        repository: '$(repository)'
-        command: 'buildAndPush'
-        Dockerfile: '$(dockerfilePath)'
-        buildContext: '$(buildContext)'
-        tags: |
-          $(tag)
-          latest
