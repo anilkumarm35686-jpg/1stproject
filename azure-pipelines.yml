@@ -1,13 +1,5 @@
-# Starter pipeline
-# Start with a minimal pipeline that you can customize to build and deploy your code.
-# Add steps that build, run tests, deploy, and more:
-# https://aka.ms/yaml
 
-trigger:
-- main
-
-pool:
-  vmImage: ubuntu-latest
+# Azure DevOps Pipeline
 
 trigger:
   - main
@@ -19,29 +11,31 @@ variables:
   dockerRegistryServiceConnection: 'anil-docker-svc'
   containerRegistry: 'yashuacr.azurecr.io'
   repository: 'anil-image'
-  dockerfilepath: '$(Build.SourcesDirectory)/Dockerfile'
+  dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
   buildContext: '$(Build.SourcesDirectory)'
   tag: '$(Build.BuildId)'
 
 stages:
 
-  # ==========================================
-  # STAGE 1: BUILD AND PUSH DOCKER IMAGE
-  # ==========================================
+# Stage 1: Docker Build and Push
+- stage: buildstage
+  displayName: 'Docker Build Stage'
 
-  - stage: buildstage
-    displayName: Docker Build Stage
+  jobs:
+  - job: buildjob
+    displayName: 'Docker Build and Push'
 
-    jobs:
-      - job: buildjob
-        displayName: Docker Build and Push
+    steps:
+    - checkout: self
 
-        steps:
-           - task: Docker@2
-             inputs:
-               containerRegistry: 'anil-docker-svc'
-               repository: 'anil-image'
-               command: 'buildAndPush'
-               Dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
-               buildContext: '$(Build.SourcesDirectory)'
-               tags: 
+    - task: Docker@2
+      displayName: 'Build and Push Docker Image'
+      inputs:
+        containerRegistry: '$(dockerRegistryServiceConnection)'
+        repository: '$(repository)'
+        command: 'buildAndPush'
+        Dockerfile: '$(dockerfilePath)'
+        buildContext: '$(buildContext)'
+        tags: |
+          $(tag)
+          latest
