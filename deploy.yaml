@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: raju-java-deployment
+  namespace: nsanilclu
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: raju-java
+
+  template:
+    metadata:
+      labels:
+        app: raju-java
+
+    spec:
+      containers:
+        - name: raju-java-container
+          image: bflacr.azurecr.io/anil:v1
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 8080
